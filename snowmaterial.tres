@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://88td30mo0byk"]
+
+[resource]
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+disable_receive_shadows = true
+billboard_mode = 1
+billboard_keep_scale = true

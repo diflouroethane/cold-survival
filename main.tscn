@@ -1,0 +1,86 @@
+[gd_scene format=4 uid="uid://chukp3ohlljeo"]
+
+[ext_resource type="PackedScene" uid="uid://djqwr8h4pma5y" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Material" uid="uid://88td30mo0byk" path="res://snowmaterial.tres" id="2_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0xm2m"]
+_surfaces = [{
+"aabb": AABB(-15.043302, -0.5433013, -15.043302, 30.086603, 1.0866026, 30.086603),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqio/AAAAAKuqqj4AAAAAAACAPwAAAAAAAAAAAAAAP6uqKj8AAAA/q6qqPgAAAD8AAIA/AAAAP6uqqj4AAAAAAAAAAAAAAD+rqio/AAAAAKuqqj4AAAA/q6qqPgAAAD8AAAAAAACAP6uqKj8AAAA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6oqPwAAAD8AAIA/AAAAP6uqqj4AAIA/q6oqPwAAgD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAAEAAIAAgAEAAYAAQAFAAMAAwAFAAcACAAMAAoACgAMAA4ACQANAAsACwANAA8AEAAUABIAEgAUABYAEQAVABMAEwAVABcA"),
+"material": SubResource("StandardMaterial3D_ig7tw"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("XbFwwcsVCz9dsXBBXbFwQcsVCz9dsXDBXbFwQcsVCz9dsXBBXbFwwcsVCz9dsXDBXbFwwcsVC79dsXBBXbFwQcsVC79dsXDBXbFwQcsVC79dsXBBXbFwwcsVC79dsXDBXbFwQcsVCz9dsXBBXbFwwcsVCz9dsXDBXbFwQcsVCz9dsXDBXbFwwcsVCz9dsXBBXbFwQcsVC79dsXBBXbFwwcsVC79dsXDBXbFwQcsVC79dsXDBXbFwwcsVC79dsXBBXbFwQcsVCz9dsXBBXbFwwcsVC79dsXBBXbFwwcsVCz9dsXBBXbFwQcsVC79dsXBBXbFwQcsVCz9dsXDBXbFwwcsVC79dsXDBXbFwwcsVCz9dsXDBXbFwQcsVC79dsXDB/3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
+}]
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 1
+background_color = Color(0.44313726, 0.61960787, 1, 1)
+ambient_light_source = 1
+fog_mode = 1
+fog_density = 1.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+material = ExtResource("2_0xm2m")
+size = Vector2(0.25, 0.25)
+orientation = 2
+
+[node name="main" type="Node3D" unique_id=356314246]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=523737763]
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=143306071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=806974591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground/MeshInstance3D" unique_id=1822090351]
+mesh = SubResource("ArrayMesh_0xm2m")
+
+[node name="Player" parent="." unique_id=2113729102 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050784588, 1.0812571, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1510189695]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9.18874, 0)
+light_energy = 3.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=15615702]
+environment = SubResource("Environment_ig7tw")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1990905177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38.944206, 0)
+amount = 1069
+lifetime = 9.7
+mesh = SubResource("PlaneMesh_h2yge")
+emission_shape = 3
+emission_box_extents = Vector3(30, 1, 30)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, -4, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="CPUParticles3D" unique_id=323744158]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CPUParticles3D" unique_id=1675094344]
