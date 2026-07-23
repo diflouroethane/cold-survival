@@ -21,3 +21,15 @@ shape = SubResource("CapsuleShape3D_4flbx")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=816090841]
 transform = Transform3D(1, 0, 0, 0, 0.9955816, -0.0938998, 0, 0.0938998, 0.9955816, 0, 0.552612, -0.24704635)
+
+[node name="Control" type="Control" parent="CameraPivot/Camera3D" unique_id=1039063949]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CameraPivot/Camera3D/Control" unique_id=661966950]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "this is a test!"

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bh8jpmyc0wyhh"]
+
+[ext_resource type="Script" uid="uid://cgbfe2vsp4csm" path="res://campfire.gd" id="1_oufq8"]
+[ext_resource type="Material" uid="uid://v4smbsehmgiq" path="res://smoke.tres" id="2_b5him"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mn12n"]
+size = Vector3(3, 2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y2ey3"]
+material = ExtResource("2_b5him")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="TextMesh" id="TextMesh_oufq8"]
+text = "Fire"
+
+[node name="Campfire" type="Area3D" unique_id=536690655]
+script = ExtResource("1_oufq8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=872601900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_mn12n")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1972930247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.005670756)
+light_color = Color(0.92156863, 0.21176471, 0, 1)
+light_energy = 16.0
+omni_range = 2.059702
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=929599019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033664256, 0)
+amount = 684
+lifetime = 20.0
+preprocess = 10.0
+mesh = SubResource("BoxMesh_y2ey3")
+direction = Vector3(0, 1, 0)
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 0.5
+angular_velocity_min = 171.09
+angular_velocity_max = 171.09
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=719480406]
+mesh = SubResource("TextMesh_oufq8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

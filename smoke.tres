@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://v4smbsehmgiq"]
+
+[resource]
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+grow_amount = -4.414
+distance_fade_min_distance = 10.0
+distance_fade_max_distance = 0.5

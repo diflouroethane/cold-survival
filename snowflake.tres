@@ -1,0 +1,10 @@
+[gd_resource type="TextMesh" format=3 uid="uid://c3rkguppdkngi"]
+
+[ext_resource type="Material" uid="uid://88td30mo0byk" path="res://snowmaterial.tres" id="1_0ffju"]
+
+[resource]
+material = ExtResource("1_0ffju")
+text = "."
+font_size = 80
+vertical_alignment = 0
+depth = 0.01

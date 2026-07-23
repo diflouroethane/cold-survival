@@ -1,9 +1,14 @@
 extends CharacterBody3D
 
+class_name Player
 
-const SPEED = 10.0
+var SPEED: float = 10.0
 const JUMP_VELOCITY = 4.5
-var sensi = 0.001
+var sensi = 0.005
+var temp: float = 100
+var radius_percent: float
+var cold: bool = true
+var warming: bool = false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -27,7 +32,27 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-
+	
+	SPEED = temp/10
+	
+	if Input.is_action_just_pressed("ui_up"):
+		if temp != 100:
+			temp+=1
+	
+	if Input.is_action_just_pressed("ui_down"):
+		if temp != 0:
+			temp-=1
+	temp = clampf(temp, 0.5, 100)
+	if cold:
+		temp -= 0.1
+		print(temp)
+	elif warming:
+		temp += 0.25
+		print(temp)
+	#temp -= 0.1
+	radius_percent = temp * 5/100
+	#print(radius_percent)
+	Global.vignette.set_outer_radius(radius_percent)
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:

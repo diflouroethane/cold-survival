@@ -1,13 +1,18 @@
 [gd_scene format=4 uid="uid://chukp3ohlljeo"]
 
+[ext_resource type="Script" uid="uid://dmngbe06lqol1" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://djqwr8h4pma5y" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="Material" uid="uid://88td30mo0byk" path="res://snowmaterial.tres" id="2_0xm2m"]
+[ext_resource type="TextMesh" uid="uid://c3rkguppdkngi" path="res://snowflake.tres" id="2_0xm2m"]
+[ext_resource type="Shader" uid="uid://d4lwpkw1yg268" path="res://vignette.gdshader" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bh8jpmyc0wyhh" path="res://campfire.tscn" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://da08uymq2qvyb" path="res://models/exported/logs.glb" id="5_272bh"]
+[ext_resource type="Script" uid="uid://0mcejyfhonej" path="res://vignette_script.gd" id="5_lquwl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(30, 1, 30)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
-albedo_color = Color(0, 0, 0, 1)
+shading_mode = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
 material = SubResource("StandardMaterial3D_0xm2m")
@@ -38,49 +43,115 @@ fog_mode = 1
 fog_density = 1.0
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.3
+volumetric_fog_albedo = Color(0.8132577, 0.8132577, 0.81325763, 1)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
-material = ExtResource("2_0xm2m")
-size = Vector2(0.25, 0.25)
-orientation = 2
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h2yge"]
+emission_shape = 3
+emission_box_extents = Vector3(30, 1, 30)
+direction = Vector3(0, 0.25, 0)
+spread = 0.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -3, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.01
+turbulence_noise_scale = 0.25
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
+shader = ExtResource("3_h2yge")
+shader_parameter/outerRadius = 5.0
+shader_parameter/mainAlpha = 1.0
 
 [node name="main" type="Node3D" unique_id=356314246]
+script = ExtResource("1_1bvp3")
 
-[node name="Ground" type="StaticBody3D" parent="." unique_id=523737763]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=386442659]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 3
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1767327216]
+handle_input_locally = false
+size = Vector2i(384, 216)
+render_target_update_mode = 4
+
+[node name="Ground" type="StaticBody3D" parent="SubViewportContainer/SubViewport" unique_id=523737763]
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=143306071]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Ground" unique_id=143306071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 shape = SubResource("BoxShape3D_7dm0k")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=806974591]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Ground" unique_id=806974591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 mesh = SubResource("BoxMesh_ig7tw")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground/MeshInstance3D" unique_id=1822090351]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Ground/MeshInstance3D" unique_id=1822090351]
 mesh = SubResource("ArrayMesh_0xm2m")
 
-[node name="Player" parent="." unique_id=2113729102 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050784588, 1.0812571, 0)
+[node name="Player" parent="SubViewportContainer/SubViewport" unique_id=2113729102 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05492544, 1.0812571, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1510189695]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1510189695]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9.18874, 0)
 light_energy = 3.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=15615702]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=15615702]
 environment = SubResource("Environment_ig7tw")
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1990905177]
+[node name="CPUParticles3D" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1990905177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38.944206, 0)
-amount = 1069
-lifetime = 9.7
-mesh = SubResource("PlaneMesh_h2yge")
+visible = false
+amount = 1829
+lifetime = 9.0
+preprocess = 7.27
+mesh = ExtResource("2_0xm2m")
 emission_shape = 3
 emission_box_extents = Vector3(30, 1, 30)
 direction = Vector3(0, -1, 0)
 spread = 0.0
-gravity = Vector3(0, -4, 0)
+gravity = Vector3(0, -2, 0)
 
-[node name="Sprite3D" type="Sprite3D" parent="CPUParticles3D" unique_id=323744158]
+[node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport/CPUParticles3D" unique_id=323744158]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CPUParticles3D" unique_id=1675094344]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/CPUParticles3D" unique_id=1675094344]
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1278147484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.692019, 0)
+amount = 8823
+lifetime = 50.0
+preprocess = 40.0
+visibility_aabb = AABB(-30.59558, -82.75737, -30.550718, 61.17834, 84.350945, 61.120663)
+process_material = SubResource("ParticleProcessMaterial_h2yge")
+draw_pass_1 = ExtResource("2_0xm2m")
+
+[node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport/GPUParticles3D2" unique_id=2034475636]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/GPUParticles3D2" unique_id=2067070124]
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="SubViewportContainer/SubViewport" unique_id=178285114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+layers = 0
+
+[node name="Campfire" parent="SubViewportContainer/SubViewport" unique_id=536690655 instance=ExtResource("4_7mycd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.17340058, 5.4502635)
+
+[node name="Vignette" type="ColorRect" parent="." unique_id=305560114]
+material = SubResource("ShaderMaterial_1bvp3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("5_lquwl")
+
+[node name="logs" parent="." unique_id=696852848 instance=ExtResource("5_272bh")]
+transform = Transform3D(-0.47050244, 0, -0.16919647, 0, 0.5, 0, 0.16919647, 0, -0.47050244, -0.005179405, -0.24468686, -5.123743)
