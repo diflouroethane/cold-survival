@@ -5,8 +5,9 @@
 [ext_resource type="TextMesh" uid="uid://c3rkguppdkngi" path="res://snowflake.tres" id="2_0xm2m"]
 [ext_resource type="Shader" uid="uid://d4lwpkw1yg268" path="res://vignette.gdshader" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bh8jpmyc0wyhh" path="res://campfire.tscn" id="4_7mycd"]
-[ext_resource type="PackedScene" uid="uid://da08uymq2qvyb" path="res://models/exported/logs.glb" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://dk0mwb65welid" path="res://logs.tscn" id="5_272bh"]
 [ext_resource type="Script" uid="uid://0mcejyfhonej" path="res://vignette_script.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://kaenarbo7yxy" path="res://models/exported/tree.glb" id="8_5vw27"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(30, 1, 30)
@@ -133,14 +134,24 @@ draw_pass_1 = ExtResource("2_0xm2m")
 
 [node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport/GPUParticles3D2" unique_id=2034475636]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/GPUParticles3D2" unique_id=2067070124]
-
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="SubViewportContainer/SubViewport" unique_id=178285114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 layers = 0
 
 [node name="Campfire" parent="SubViewportContainer/SubViewport" unique_id=536690655 instance=ExtResource("4_7mycd")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.17340058, 5.4502635)
+
+[node name="Logs" parent="SubViewportContainer" unique_id=706951078 instance=ExtResource("5_272bh")]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, -10.837792, -0.17340082, -9.947142)
+supply = 2
+
+[node name="Logs3" parent="SubViewportContainer" unique_id=686599985 instance=ExtResource("5_272bh")]
+transform = Transform3D(-0.97455764, -0.006877564, -0.22403032, 0.006193921, 0.9983207, -0.05759242, 0.22405033, -0.05751477, -0.9728788, -8.387138, -0.17340082, -7.3606234)
+supply = 2
+
+[node name="Logs4" parent="SubViewportContainer" unique_id=1407873700 instance=ExtResource("5_272bh")]
+transform = Transform3D(-0.69116616, -0.03734778, -0.72173, 0.006193922, 0.9983208, -0.05759243, 0.72266906, -0.044276334, -0.6897744, -1.8907781, -0.17340082, 4.0380964)
+supply = 2
 
 [node name="Vignette" type="ColorRect" parent="." unique_id=305560114]
 material = SubResource("ShaderMaterial_1bvp3")
@@ -153,5 +164,5 @@ mouse_filter = 2
 mouse_force_pass_scroll_events = false
 script = ExtResource("5_lquwl")
 
-[node name="logs" parent="." unique_id=696852848 instance=ExtResource("5_272bh")]
-transform = Transform3D(-0.47050244, 0, -0.16919647, 0, 0.5, 0, 0.16919647, 0, -0.47050244, -0.005179405, -0.24468686, -5.123743)
+[node name="tree2" parent="." unique_id=449989032 instance=ExtResource("8_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.971882, -0.5, 0.60587454)

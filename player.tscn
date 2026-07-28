@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djqwr8h4pma5y"]
 
 [ext_resource type="Script" uid="uid://cem0grnlg7dbt" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://brxjbv220ge03" path="res://logs_pixellated-removebg-preview.png" id="2_onrkg"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
 
@@ -20,7 +21,7 @@ shape = SubResource("CapsuleShape3D_4flbx")
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1531537555]
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=816090841]
-transform = Transform3D(1, 0, 0, 0, 0.9955816, -0.0938998, 0, 0.0938998, 0.9955816, 0, 0.552612, -0.24704635)
+transform = Transform3D(1, 0, 0, 0, 0.9955816, -0.09389981, 0, 0.09389981, 0.9955816, 0, 0.552612, -0.24704635)
 
 [node name="Control" type="Control" parent="CameraPivot/Camera3D" unique_id=1039063949]
 layout_mode = 3
@@ -33,3 +34,15 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "this is a test!"
+
+[node name="HoldingLogs" type="Sprite3D" parent="CameraPivot" unique_id=950689673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0740786, 0.13733435, -1.1348665)
+double_sided = false
+no_depth_test = true
+texture_filter = 0
+render_priority = 127
+texture = ExtResource("2_onrkg")
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot" unique_id=1997717583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53398645, -0.32425845)
+target_position = Vector3(0, 0, -1.25)

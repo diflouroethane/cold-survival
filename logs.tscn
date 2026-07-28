@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dk0mwb65welid"]
+
+[ext_resource type="Script" uid="uid://dgff0x4mlmw82" path="res://logs.gd" id="1_4nnmw"]
+[ext_resource type="PackedScene" uid="uid://doo1e04m5ybw7" path="res://models/sources/logs.blend" id="1_uogxq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uogxq"]
+size = Vector3(1.2007446, 1.0844727, 1.5100098)
+
+[node name="Logs" type="StaticBody3D" unique_id=1407873700]
+script = ExtResource("1_4nnmw")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=967167842]
+
+[node name="logs" parent="Pivot" unique_id=1283783403 instance=ExtResource("1_uogxq")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.25, 0, -0.668)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1303156119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.058929443, 0.25268555, 0.03942871)
+shape = SubResource("BoxShape3D_uogxq")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgbfe2vsp4csm" path="res://campfire.gd" id="1_oufq8"]
 [ext_resource type="Material" uid="uid://v4smbsehmgiq" path="res://smoke.tres" id="2_b5him"]
+[ext_resource type="Script" uid="uid://cmigquon1tcn8" path="res://fire.gd" id="3_y2ey3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mn12n"]
 size = Vector3(3, 2, 3)
@@ -12,6 +13,9 @@ size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="TextMesh" id="TextMesh_oufq8"]
 text = "Fire"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5him"]
+size = Vector3(1, 0.95654297, 1.0255127)
 
 [node name="Campfire" type="Area3D" unique_id=536690655]
 script = ExtResource("1_oufq8")
@@ -40,8 +44,17 @@ initial_velocity_max = 0.5
 angular_velocity_min = 171.09
 angular_velocity_max = 171.09
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=719480406]
+[node name="Pivot" type="Node3D" parent="." unique_id=2009124444]
+
+[node name="Fire" type="StaticBody3D" parent="Pivot" unique_id=492099156]
+script = ExtResource("3_y2ey3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot/Fire" unique_id=719480406]
 mesh = SubResource("TextMesh_oufq8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/Fire" unique_id=796251045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35961914, 0.012756348)
+shape = SubResource("BoxShape3D_b5him")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
